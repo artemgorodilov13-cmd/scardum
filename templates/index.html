@@ -59,40 +59,8 @@
         margin-top: 10px;
         line-height: 1.6;
     }
-
-    /* Таймер GTA VI */
-    .gta6-countdown {
-        max-width: 400px;
-        margin: 20px auto 0;
-        background: var(--bg-card) !important;
-        border: 1px solid var(--border-card) !important;
-        border-radius: 12px;
-        padding: 20px 16px;
-        box-shadow: 0 10px 30px var(--shadow) !important;
-    }
-    .gta6-countdown-title {
-        text-align: center; color: var(--color-logo) !important;
-        font-size: 0.9rem; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 4px;
-    }
-    .gta6-countdown-date {
-        text-align: center; color: var(--color-subtitle);
-        font-size: 0.75rem; margin-bottom: 16px;
-    }
-    .gta6-countdown-grid { 
-        display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; 
-    }
-    .gta6-countdown-box { 
-        background: var(--bg-body) !important; border: 1px solid var(--border-card) !important;
-        border-radius: 8px !important; padding: 10px 4px !important; text-align: center !important; 
-    }
-    .gta6-countdown-num { 
-        color: var(--color-logo) !important; font-size: clamp(16px, 5vw, 26px) !important; font-weight: bold !important; 
-    }
-    .gta6-countdown-label { 
-        color: var(--color-text); font-size: 0.68rem !important; margin-top: 2px !important; 
-    }
-
-    /* Вкладки */
+    
+     /* Вкладки */
     .page-tabs { display: flex !important; justify-content: center !important; gap: 10px !important; margin: 24px 0 10px !important; flex-wrap: wrap !important; }
     .page-tab {
         background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
@@ -229,17 +197,6 @@
 <div class="container">
     <h1>SCARDUM</h1>
     <p>Карточки, которые хочется читать снова и снова.</p>
-
-    <div class="gta6-countdown">
-        <div class="gta6-countdown-title">До выхода GTA VI</div>
-        <div class="gta6-countdown-date">19 ноября 2026</div>
-        <div class="gta6-countdown-grid">
-            <div class="gta6-countdown-box"><div class="gta6-countdown-num" id="gta6-days">--</div><div class="gta6-countdown-label">дней</div></div>
-            <div class="gta6-countdown-box"><div class="gta6-countdown-num" id="gta6-hours">--</div><div class="gta6-countdown-label">часов</div></div>
-            <div class="gta6-countdown-box"><div class="gta6-countdown-num" id="gta6-minutes">--</div><div class="gta6-countdown-label">минут</div></div>
-            <div class="gta6-countdown-box"><div class="gta6-countdown-num" id="gta6-seconds">--</div><div class="gta6-countdown-label">сек</div></div>
-        </div>
-    </div>
 
     <div class="page-tabs">
         <button type="button" class="page-tab active" data-tab="games">Игры</button>
@@ -483,26 +440,5 @@
             } finally { btn.disabled = false; }
         });
     }
-
-    // ============ Таймер GTA VI ============
-    (function() {
-        const target = new Date('2026-11-19T00:00:00').getTime();
-        function tick() {
-            const d = document.getElementById('gta6-days');
-            if (!d) return;
-            const diff = target - Date.now();
-            if (diff <= 0) { d.textContent = '0'; document.getElementById('gta6-hours').textContent = '00'; document.getElementById('gta6-minutes').textContent = '00'; document.getElementById('gta6-seconds').textContent = '00'; return; }
-            const days = Math.floor(diff / 86400000);
-            const hours = Math.floor((diff % 86400000) / 3600000);
-            const minutes = Math.floor((diff % 3600000) / 60000);
-            const seconds = Math.floor((diff % 60000) / 1000);
-            d.textContent = days;
-            document.getElementById('gta6-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('gta6-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('gta6-seconds').textContent = String(seconds).padStart(2, '0');
-        }
-        tick();
-        setInterval(tick, 1000);
-    })();
 </script>
 {% endblock %}
