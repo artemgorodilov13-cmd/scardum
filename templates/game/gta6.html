@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Theft Auto VI - Тест на слабом ПК</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0b0c10; 
+            color: #c5c6c7; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin: 0; 
+            padding: 40px 20px;
+        }
+        .container { max-width: 700px; width: 100%; background: #1f2833; border: 1px solid #66fcf1; border-radius: 12px; padding: 30px; box-shadow: 0 0 20px rgba(102, 252, 241, 0.1); }
+        h1 { color: #66fcf1; margin-top: 0; border-bottom: 2px solid #45f3ff; padding-bottom: 10px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; background: #0b0c10; padding: 15px; border-radius: 8px; }
+        .info-item span { color: #45f3ff; font-weight: bold; }
+        .back-btn { display: inline-block; margin-top: 20px; color: #66fcf1; text-decoration: none; font-weight: bold; }
+        .back-btn:hover { text-decoration: underline; }
+
+	.game-screenshot-box {
+    	    width: 100%;
+    	    margin-top: 30px;
+    	    margin-bottom: 40px;
+    	    border-radius: 8px;
+    	    border: 1px solid #45f3ff;
+    	    box-shadow: 0 0 15px rgba(69, 243, 255, 0.2);
+    	    box-sizing: border-box;
+	}
+
+	.game-img {
+    	    width: 100%;
+    	    height: auto;
+    	    display: block;
+    	    border-radius: 7px;
+	}
+
+	.fps-box { 
+            background: #141d26;
+            border-left: 5px solid #3b82f6;
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 4px; 
+            transition: all 0.3s ease; 
+        }
+        .fps-box, .fps-box p {
+            color: #cbd5e1 !important;
+        }
+        .fps-title { 
+            font-weight: bold; 
+            color: #60a5fa !important;
+            font-size: 1.1rem; 
+            transition: color 0.3s ease; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Grand Theft Auto VI</h1>
+        
+        <!-- Основная инфа об игре -->
+        <div class="info-grid">
+            <div class="info-item"><span>Жанр</span> Action-adventure / Открытый мир</div>
+            <div class="info-item"><span>Дата релиза</span> 19 ноября 2026 года</div>
+            <div class="info-item"><span>Издатель</span> Rockstar Games</div>
+            <div class="info-item"><span>Рейтинг критиков</span> 99/100 (Metacritic)</div>
+        </div>
+
+        <h3>Сюжет</h3>
+        <p>Спустя 13 лет мы дожили до этого момента, и ГТА 6 наконец-то увидела мир. Добро пожаловать обратно в солнечный Вайс-Сити, который теперь называется штатом Леонида (не Каневского, если что). Главные герои - Люсия и Джейсон, парочка грабителей, которые пытаются выжить в мире неоновых вывесок, безумных соцсетей и флоридских аллигаторов. Сюжет стал заметно приземленнее и серьезнее, чем балаган из пятой части, но фирменная сатира никуда не делась. Правда, первые пару часов игра разгоняется так медленно, будто ты не криминальный авторитет, а пенсионер, который вышел погулять вдоль пляжа и случайно ввязался в ограбление. Зато потом начинается классический аттракцион; погони, перестрелки и ощущение, что каждый прохожий здесь живет своей жизнью, а не просто ждет, пока ты угонишь его тачку</p>
+
+	<!-- Блок со скриншотом -->
+	<div class="game-screenshot-box">
+    	    <img src="{{ url_for('static', filename='images/gta6_screen.jpg') }}" class="game-img">
+	</div>
+
+        <h3>Системные требования</h3>
+        <p>Так как рокстары в своем репертуаре, то пк порт мы не получим на релизе игры, а получат только консоли.</p>
+        <ul>
+            <li><strong>Консоль</strong> PS5, PS5 Pro, Xbox Series X/S</li>
+	    <li><strong>Вес</strong> около 210 ГБ (для PS) и 209,86 ГБ (для Xbox)</li>
+        </ul>
+
+	<h3>Оптимизация</h3>
+	<p>Тут Rockstar устроили настоящий техно-триллер. 60 FPS не существует - игра работает строго в 30 кадрах на всех консолях, включая PS5 Pro. И это не лень разработчиков, а так оно и есть: плотность толпы, физика и трассировка лучей (RTGI и отражения) грузят процессор так, что для честных 60 кадров сейчас в природе просто не существует подходящего железа (ну, если не брать в счет неофициальные порты на пк, где энтузиасты получают 170+ кадров на RTX 5080 с генерацией кадров). Да и вообще игра тоже не без грехов. Баги присутствуют, но довольно прикольные, ведь можно увидеть внезапно появившийся корабль прямо посреди дороги, плаванье по воздуху и экскурсия вниз карты. Впрочем, игры без багов не существует, даже если это ГТА 6 :)</p>
+
+	<h3>Стоит ли играть в 2026 году?</h3>
+	<p>Если у тебя есть PS 5 или Xbox Series X|S - вопрос вообще не стоит. Это игра десятилетия, в которой можно провалиться на сотню часов, просто разглядывая, как свет отражается в воде и как реагируют копы на твои выходки. А вот если ты сидишь исключительно на пк - запасись попкорном и терпением, что ж еще делать. Покупать консоль ради одной игры или рисковать своим железом ради кривых пиратских сборок точно не стоит. Официальный порт никуда не денется, а заодно к его выходу подтянут патчами мелкие баги.</p>
+
+	<h3>Итог</h3>
+	<p><strong>Вердикт</strong> GTA VI - игра действительно оправдывает тринадцать лет хайпа и миллиардный бюджет. Rockstar снова подняли планку для всей индустрии на недосягаемую высоту, сделав живой, огромный и пугающе красивый мир. Единственный жирный минус прямо сейчас - табличка "только для консолей" на входе. Для консольщиков это абсолютный шедевр, а для пекарей - главный тест на силу воли и антивирус. 10 радостных консольщиков из 10.</p>
+
+        <a href="/" class="back-btn" 
+	onclick="if(document.referrer.includes(window.location.host)){history.back();return false;}">← На главную</a>
+    </div>
+</body>
+</html>
