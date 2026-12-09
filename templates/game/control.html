@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control — Тест на слабом ПК</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0b0c10; 
+            color: #c5c6c7; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin: 0; 
+            padding: 40px 20px;
+        }
+        .container { max-width: 700px; width: 100%; background: #1f2833; border: 1px solid #66fcf1; border-radius: 12px; padding: 30px; box-shadow: 0 0 20px rgba(102, 252, 241, 0.1); }
+        h1 { color: #66fcf1; margin-top: 0; border-bottom: 2px solid #45f3ff; padding-bottom: 10px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; background: #0b0c10; padding: 15px; border-radius: 8px; }
+        .info-item span { color: #45f3ff; font-weight: bold; }
+        .back-btn { display: inline-block; margin-top: 20px; color: #66fcf1; text-decoration: none; font-weight: bold; }
+        .back-btn:hover { text-decoration: underline; }
+
+	.game-screenshot-box {
+    	    width: 100%;
+    	    margin-top: 30px;
+    	    margin-bottom: 40px;
+    	    border-radius: 8px;
+    	    border: 1px solid #45f3ff;
+    	    box-shadow: 0 0 15px rgba(69, 243, 255, 0.2);
+    	    box-sizing: border-box;
+	}
+
+	.game-img {
+    	    width: 100%;
+    	    height: auto;
+    	    display: block;
+    	    border-radius: 7px;
+	}
+
+	.fps-box { 
+            background: #141d26;
+            border-left: 5px solid #3b82f6;
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 4px; 
+            transition: all 0.3s ease; 
+        }
+        .fps-box, .fps-box p {
+            color: #cbd5e1 !important;
+        }
+        .fps-title { 
+            font-weight: bold; 
+            color: #60a5fa !important;
+            font-size: 1.1rem; 
+            transition: color 0.3s ease; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Control</h1>
+        
+        <!-- Основная инфа об игре -->
+        <div class="info-grid">
+            <div class="info-item"><span>Жанр:</span> Action-Adventure / Сверхъестественный экшен от третьего лица</div>
+            <div class="info-item"><span>Дата релиза:</span> 27 августа 2019 года</div>
+            <div class="info-item"><span>Издатель:</span> Remedy Entertainment</div>
+            <div class="info-item"><span>Рейтинг критиков:</span> 85/100 (Metacritic)</div>
+        </div>
+
+        <h3>Сюжет</h3>
+        <p>Джесси Фейден приходит в закрытое Федеральное Бюро Контроля в Нью-Йорке, чтобы найти пропавшего брата, а через десять минут случайно становится новым директором. Здание Старейшего Дома внутри больше, чем снаружи, законы физики здесь работают по настроению, а всех сотрудников захватила потусторонняя сущность под названием Иисы. Вместо скучных перестрелок из-за укрытий Remedy выдали телекинез: Джесси вырывает куски бетона прямо из стен, швыряет в сектантов офисные столы, летает под потолком и разносит интерьер в щепки. Это смесь "Секретных материалов", линчевской чертовщины и лучшего разрушаемого окружения в экшенах.</p>
+
+	<!-- Блок со скриншотом -->
+	<div class="game-screenshot-box">
+    	    <img src="{{ url_for('static', filename='images/control_screen.jpg') }}" class="game-img">
+	</div>
+
+
+        <h3>Системные требования</h3>
+        <p>На момент выхода в 2019 году игра считалась главным бенчмарком для трассировки лучей и ставила на колени топовые видеокарты. Сегодня требования выглядят как привет из прошлой эпохи, но движок Northlight все еще любит хорошую видеокарту, если не душить настройки.</p>
+        <ul>
+            <li><strong>Процессор:</strong> Intel Core i5-4690 / AMD FX-4350 (минимум), Intel Core i5-7600K / Ryzen 5 1600X (рекомендуемые)</li>
+            <li><strong>Оперативная память:</strong> 8 ГБ (минимум), 16 ГБ (рекомендуемые)</li>
+            <li><strong>Видеокарта:</strong> GTX 780 / AMD Radeon R9 280X (минимум), GTX 1660 / GTX 1060 / RX 580 (рекомендуемые)</li>
+	    <li><strong>Вес:</strong> 42 ГБ</li>
+        </ul>
+
+	<!-- Блок с фреймрейтом -->
+        <div class="fps-box">
+            <div class="fps-title">🚀 Реальный фреймрейт (FPS):</div>
+
+	    <p>Выбираем DirectX 11 - и игра превращается в вполне адекватный в плане требований экшен.</p>
+
+	    <p>GTX 750 Ti - <strong>22–28 FPS</strong> на минимальных настройках в 1080p (или <strong>30–35 FPS</strong>, если снизить разрешение до 720p). Два гигабайта видеопамяти скрипят зубами, картинка становится мыльноватой, но бегать по коридорам Бюро и кидаться огнетушителями вполне реально.</p>
+
+	    <p>GTX 1050 Ti - <strong>30–38 FPS</strong> на низких-средних в 1080p. На минималках можно выжать стабильные <strong>40+ кадров</strong>, чего с головой хватает для динамичных боев с телекинезом.</p>
+
+	    <p>GTX 1060 (3 ГБ) - <strong>38–48 FPS</strong> на средних в 1080p. В спокойных коридорах счетчик держится около <strong>50 кадров</strong>, но когда в комнате начинают взрываться столы, стены и десятки частиц, нехватка памяти дает о себе знать редкими просадками.</p>
+	
+	    <p>GTX 1060 (6 ГБ) - <strong>48–60 FPS</strong> на средних-высоких в 1080p. Шесть гигабайт убирают любые заикания: можно смело ставить высокие текстуры и наслаждаться бруталистской архитектурой Старейшего Дома.
+	   
+	    <p>GTX 1660 / 1660 Super - <strong>65–80 FPS</strong> на высоких настройках в 1080p. Полный комфорт без компромиссов: куски бетона разлетаются красиво, освещение работает на максимум, а управление ощущается максимально отзывчивым.</p>
+
+	    <p>AMD Radeon RX 570 / RX 580 (4 ГБ) - <strong>38–48 FPS</strong> на средних в 1080p. Старые карты AMD чувствуют себя в движке Northlight очень уверенно, главное - не выкручивать качество текстур на максимум, чтобы не упереться в 4 ГБ видеопамяти.</p>
+
+	    <p>AMD Radeon RX 580 (8 ГБ) — <strong>50–62 FPS</strong> на высоких настройках в 1080p. Восемь гигов полностью развязывают руки: стабильный фреймрейт даже в самых мясных замесах с толпами врагов и летящей во все стороны мебелью.</p>
+	</div>
+	
+	<h3>Оптимизация</h3>
+	<p>Здесь все вообще в порядке. Физика разрушений просчитывается честно - каждый отколотый кусок колонны остается лежать на полу, но процессор при этом не задыхается. Единственный совет: если у карта не RTX, запускай игру через DirectX 11 - в этом режиме она идет заметно плавнее и без лишних статтеров.</p>
+
+	<h3>Стоит ли играть в 2026 году?</h3>
+	<p>Обязательно, особенно на фоне выхода сиквела Control Resonant. Игра ни капли не устарела: минималистичный бетонный стиль выглядит дороже многих современных блокбастеров, боевка с полетами и швырянием предметов дарит чистый кайф, а записки про аномальные холодильники и резиновых уточек хочется читать от корки до корки. Плюс на распродажах Ultimate Edition со всеми сюжетными дополнениями отдают буквально за копейки.</p>
+
+	<h3>Итог</h3>
+	<p><strong>Вердикт:</strong> Control - это образцовый сверхъестественный боевик от Remedy, где каждый бой превращается в шоу с тотальным разгромом офисной мебели. Сюжет местами напускает слишком много загадочного тумана, но ради одного только ощущения всемогущества, когда ты швыряешь во врага погрузчик силой мысли, игру стоит пройти. 9 левитирующих офисных кресел из 10.</p>
+
+        <a href="/" class="back-btn" 
+	onclick="if(document.referrer.includes(window.location.host)){history.back();return false;}">← На главную</a>
+    </div>
+</body>
+</html>
