@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Resonant — Тест на слабом ПК</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0b0c10; 
+            color: #c5c6c7; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin: 0; 
+            padding: 40px 20px;
+        }
+        .container { max-width: 700px; width: 100%; background: #1f2833; border: 1px solid #66fcf1; border-radius: 12px; padding: 30px; box-shadow: 0 0 20px rgba(102, 252, 241, 0.1); }
+        h1 { color: #66fcf1; margin-top: 0; border-bottom: 2px solid #45f3ff; padding-bottom: 10px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; background: #0b0c10; padding: 15px; border-radius: 8px; }
+        .info-item span { color: #45f3ff; font-weight: bold; }
+        .back-btn { display: inline-block; margin-top: 20px; color: #66fcf1; text-decoration: none; font-weight: bold; }
+        .back-btn:hover { text-decoration: underline; }
+
+	.game-screenshot-box {
+    	    width: 100%;
+    	    margin-top: 30px;
+    	    margin-bottom: 40px;
+    	    border-radius: 8px;
+    	    border: 1px solid #45f3ff;
+    	    box-shadow: 0 0 15px rgba(69, 243, 255, 0.2);
+    	    box-sizing: border-box;
+	}
+
+	.game-img {
+    	    width: 100%;
+    	    height: auto;
+    	    display: block;
+    	    border-radius: 7px;
+	}
+
+	.fps-box { 
+            background: #141d26;
+            border-left: 5px solid #3b82f6;
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 4px; 
+            transition: all 0.3s ease; 
+        }
+        .fps-box, .fps-box p {
+            color: #cbd5e1 !important;
+        }
+        .fps-title { 
+            font-weight: bold; 
+            color: #60a5fa !important;
+            font-size: 1.1rem; 
+            transition: color 0.3s ease; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Control Resonant</h1>
+        
+        <!-- Основная инфа об игре -->
+        <div class="info-grid">
+            <div class="info-item"><span>Жанр:</span> Action-RPG / Сверхъестественный экшен от третьего лица</div>
+            <div class="info-item"><span>Дата релиза:</span> 24 сентября 2026 года</div>
+            <div class="info-item"><span>Издатель:</span> Remedy Entertainment</div>
+            <div class="info-item"><span>Рейтинг критиков:</span> 83/100 (Metacritic)</div>
+        </div>
+
+        <h3>Сюжет</h3>
+        <p>Действие вырывается из тесных бетонных коридоров Старейшего Дома прямо на искаженные улицы Манхэттена. Джесси Фейден таинственным образом исчезла, поэтому разгребать новый паранормальный кризис приходится ее брату Дилану. К старым знакомым в лице Иисов и Плесени добавилась новая космическая аномалия - Резонанс, которая перекраивает законы гравитации и архитектуру Нью-Йорка. Remedy сменили фокус с перестрелок из укрытий на динамичный ближний бой и свободное перемещение по открытым районам в духе старых добрых inFamous или Prototype. Дилан рубит тварей в ближнем бою, взмывает над крышами небоскребов и на ходу комбинирует сверхспособности, превращая каждую стычку в акробатический слэшер.</p>
+
+	<!-- Блок со скриншотом -->
+	<div class="game-screenshot-box">
+    	    <img src="{{ url_for('static', filename='images/controlresonant_screen.jpg') }}" class="game-img">
+	</div>
+
+
+        <h3>Системные требования</h3>
+        <p>В 2026 году сиквел переехал на прокачанную версию движка Northlight с поддержкой трассировки пути, огромными открытыми пространствами и жестким требованием к наличию быстрого SSD. Входной порог заметно вырос, а эпоха видеокарт на 2-4 ГБ официально осталась в прошлом.</p>
+        <ul>
+            <li><strong>Процессор:</strong> Intel Core i5-8500 / Ryzen 5 3500 (минимум), Intel Core i7-10700 / Ryzen 7 3700X (рекомендуемые)</li>
+            <li><strong>Оперативная память:</strong> 16 ГБ (минимум и рекомендуемые)</li>
+            <li><strong>Видеокарта:</strong> GTX 1070 / RX 5600 XT / Arc A580 (минимум), RTX 3060 Ti / RX 6700 XT / Arc B580 (рекомендуемые)</li>
+	    <li><strong>Вес:</strong> 120 ГБ (SSD прям обязателен)</li>
+        </ul>
+
+	<!-- Блок с фреймрейтом -->
+        <div class="fps-box">
+            <div class="fps-title">🚀 Реальный фреймрейт (FPS):</div>
+
+	    <p>Включаем минимальный пресет графики, обязательно активируем FSR в режиме Качество или Баланс - без него старым видеокартам здесь делать нечего.</p>
+	
+	    <p>GTX 1060 (6 ГБ) - <strong>30–35 FPS</strong> на минимальных настройках в 1080p (с FSR на Качество). Вопреки официальным минималкам, карточка держится молодцом: по крышам Манхэттена можно бегать вполне подобающим образом, но в густых замесах со множеством спецэффектов счетчик проседает <strong>ниже 30 кадров</strong>.</p>
+	   
+	    <p>GTX 1660 / 1660 Super - <strong>42–50 FPS</strong> на низко-средних в 1080p (с FSR на Качество). Шесть гигабайт быстрой видеопамяти и более свежая архитектура позволяют поднять качество текстур без критических фризов, обеспечивая вполне отзывчивое управление в ближнем бою.</p>
+
+	    <p>AMD Radeon RX 580 (8 ГБ) — <strong>13–15 FPS</strong> на минимальных настройках в 1080p (с FSR на Качество). Архитектура Polaris окончательно сдалась под натиском обновленного движка Northlight: даже с восемью гигабайтами памяти в боях фреймрейт падает до <strong>6–9 кадров</strong>, превращая игру в инструкцию по сборке шкафа.</p>
+	</div>
+	
+	<h3>Оптимизация</h3>
+	<p>С технической точки зрения игра очень требовательна к видеокарте и скорости накопителя - без SSD подгрузки открытого Манхэттена превратятся в пытку. При этом на актуальном железе движок работает предсказуемо и без критических багов, а встроенный FSR 4.1 реально спасает владельцев видеокарт прошлых поколений (по крайней мере, со стороны нвидиа). Главный нюанс - архитектура старых Radeon серии RX 500 здесь почти не дышит из-за отсутствия поддержки современных инструкций рендеринга.</p>
+
+	<h3>Стоит ли играть в 2026 году?</h3>
+	<p>Все-таки бы не стал, даже если и комп немного тянет. Remedy не скопировали первую часть, а сменили закрытый офис на просторный аномальный Нью-Йорк и добавили ближний бой, но багов здесь довольно много. Кто ждал глубоких ролевых механик или ураганных перестрелок из оригинала, новая боевая система может показаться непривычно простой. Но если ты прошел(ла) первый Control, и твой пк тянет резонант, то почему бы и нет?</p>
+
+	<h3>Итог</h3>
+	<p><strong>Вердикт:</strong> Control Resonant - это смелый шаг вперед для всей вселенной Remedy, где камерный триллер перерос в масштабный супергеройский слэшер посреди сходящего с ума мегаполиса. Местами сюжету и комбо-ударам очень не хватает глубины. 6.4 парящих над Нью-Йорком небоскребов из 10.</p>
+
+        <a href="/" class="back-btn" 
+	onclick="if(document.referrer.includes(window.location.host)){history.back();return false;}">← На главную</a>
+    </div>
+</body>
+</html>
