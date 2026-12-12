@@ -75,14 +75,36 @@
             --input-text: #ffffff;
         }
         
-        /* Неоновая сетка на фоне */
-                /* Неоновая сетка на фоне */
+        /* Новогодняя тема */
+        body.ny-theme {
+            --bg-body: #0a1c12;
+            --bg-card: #142b1e;
+            --border-card: #2a4d36;
+            --border-hover: #ffd700;
+
+            --color-logo: #ffd700;
+            --color-subtitle: #b0c4b1;
+            --color-heading: #ffffff;
+            --color-text: #e0e8e2;
+
+            --badge-bg: #1e3d29;
+            --badge-text: #ffd700;
+            --badge-border: #b8860b;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --shadow-hover: rgba(255, 215, 0, 0.4);
+
+            --input-bg: #0a1c12;
+            --input-border: #ffd700;
+            --input-text: #ffffff;
+        }
+
+        /* Неоновая сетка на фоне (Vice) */
         .vice-grid {
             position: fixed;
-            bottom: -5vh; /* Опустили чуть ниже, чтобы верхушка сетки уходила вдаль */
+            bottom: -5vh;
             left: -50%;
             width: 200%;
-            height: 65vh; /* Сделали сетку выше */
+            height: 65vh;
             background-image: 
                 linear-gradient(rgba(255, 46, 166, 0.4) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 46, 166, 0.4) 1px, transparent 1px);
@@ -92,23 +114,19 @@
             z-index: -2;
             pointer-events: none;
             display: none;
-            
-            /* Плавно растворяем верх сетки, чтобы не было резкой линии */
             mask-image: linear-gradient(to top, black 50%, transparent 100%);
             -webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);
         }
-        
         body.vice-theme .vice-grid { display: block; }
-
         @keyframes grid-move {
             0%   { background-position: 0 0; }
             100% { background-position: 0 50px; }
         }
 
-        /* Огромное ретро-солнце */
+        /* Огромное ретро-солнце (Vice) */
         .vice-sun-container {
             position: fixed;
-            bottom: 30vh; /* ПОДНЯЛИ ВЫШЕ (было 25vh) */
+            bottom: 30vh;
             left: 50%;
             transform: translateX(-50%);
             width: 900px; 
@@ -117,22 +135,16 @@
             z-index: -3;
             pointer-events: none;
             display: none;
-            
-            /* ЗАМЫЛИВАЕМ НИЗ: Плавно растворяем нижнюю часть контейнера */
             mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
             -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
         }
-
         body.vice-theme .vice-sun-container { display: block; }
-
         .vice-sun {
             width: 900px;
             height: 900px;
             border-radius: 50%;
             background: linear-gradient(to bottom, #ff9a00 0%, #ff2ea6 50%, #ff0055 100%);
             box-shadow: 0 0 80px #ff2ea6, 0 0 200px rgba(255, 154, 0, 0.4);
-            
-            /* Полосы оставляем, но благодаря маске контейнера они будут плавно исчезать */
             mask-image: linear-gradient(to bottom, 
                 black 0%, black 40%, 
                 transparent 40%, transparent 43%, 
@@ -157,34 +169,27 @@
             );
         }
 
-        /* Светящиеся частицы */
+        /* Светящиеся частицы (Vice) */
         .vice-particle {
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
-            z-index: -1; /* Частицы тоже на заднем плане, чтобы не мешали читать */
+            z-index: -1;
             display: none;
             box-shadow: 0 0 10px currentColor;
         }
-
         body.vice-theme .vice-particle { display: block; }
-
-        /* Неоновое свечение для карточек в цвет солнца */
         body.vice-theme .game-card {
             box-shadow: 0 0 15px rgba(255, 46, 166, 0.2) !important;
-            border-color: rgba(255, 154, 0, 0.4) !important; /* Рамка стала оранжевой */
+            border-color: rgba(255, 154, 0, 0.4) !important;
         }
-        
         body.vice-theme .game-card:hover {
             box-shadow: 0 0 25px rgba(255, 154, 0, 0.7), inset 0 0 15px rgba(255, 46, 166, 0.3) !important;
             border-color: #ff9a00 !important;
         }
-        
         body.vice-theme h1, body.vice-theme h3 {
             text-shadow: 0 0 10px rgba(255, 46, 166, 0.6), 0 0 20px rgba(255, 154, 0, 0.4) !important;
         }
-
-        /* Свечение инпутов */
         body.vice-theme input, body.vice-theme textarea {
             box-shadow: inset 0 0 8px rgba(255, 46, 166, 0.3) !important;
             border-color: #ff9a00 !important;
@@ -215,7 +220,6 @@
             --input-text: #e0d5c0;
         }
 
-        /* Жуткие детали хэллоуина */
         body.halloween-theme h1 {
             text-shadow: 0 0 10px rgba(255, 106, 0, 0.8), 0 0 20px rgba(255, 106, 0, 0.4);
             font-family: 'Creepster', 'Segoe UI', cursive, sans-serif;
@@ -240,13 +244,11 @@
             pointer-events: none;
         }
         body.halloween-theme .container { position: relative; }
-
         @keyframes halloween-float {
             0%, 100% { transform: translateY(0) rotate(-5deg); }
             50%      { transform: translateY(-12px) rotate(5deg); }
         }
 
-        /* Паутина по углам экрана */
         .halloween-cobweb {
             position: fixed;
             width: 150px;
@@ -258,12 +260,10 @@
                 radial-gradient(circle at 0 0, transparent 0 20px, rgba(255, 106, 0, 0.4) 21px 22px, transparent 23px),
                 linear-gradient(45deg, transparent 49%, rgba(255, 106, 0, 0.4) 50%, transparent 51%),
                 linear-gradient(-45deg, transparent 49%, rgba(255, 106, 0, 0.4) 50%, transparent 51%);
-            display: none; /* По умолчанию скрыто */
+            display: none;
         }
         .halloween-cobweb.tl { top: 0; left: 0; }
         .halloween-cobweb.tr { top: 0; right: 0; transform: rotate(90deg); }
-        
-        /* Показываем паутину только в хэллоуин-теме */
         body.halloween-theme .halloween-cobweb { display: block; }
 
         .halloween-bat {
@@ -277,18 +277,76 @@
             opacity: 0.8;
             display: none;
         }
-        
         body.halloween-theme .halloween-bat { display: block; }
-
         .bat-icon {
             display: inline-block;
             animation: flap 0.4s ease-in-out infinite alternate;
             transform-origin: center;
         }
-
         @keyframes flap {
             0%   { transform: rotate(-15deg) scaleY(0.9); }
             100% { transform: rotate(15deg) scaleY(1.1); }
+        }
+
+        /* ==================================================================
+           НОВОГОДНЯЯ ТЕМА 🎄
+           ================================================================== */
+        #ny-snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+        .ny-snowflake {
+            position: absolute;
+            top: -10vh;
+            color: #ffffff;
+            animation: ny-fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        @keyframes ny-fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #ny-tree {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            height: 160px;
+            z-index: 9997;
+            pointer-events: none;
+            animation: tree-sway 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+        @keyframes tree-sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .tree-star {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            font-size: 1.5rem;
+            animation: star-pulse 1.5s infinite alternate;
+        }
+        @keyframes star-pulse {
+            0% { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        body.ny-theme h1 {
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        body.ny-theme .game-card {
+            box-shadow: 0 4px 10px var(--shadow), 0 0 15px rgba(255, 215, 0, 0.15) !important;
+        }
+        body.ny-theme .game-card:hover {
+            box-shadow: 0 10px 30px var(--shadow), 0 0 25px rgba(255, 215, 0, 0.5) !important;
         }
 
         /* ==================================================================
@@ -308,7 +366,6 @@
             border-radius: 24px;
             box-shadow: 0 4px 10px var(--shadow);
             transition: background 0.3s ease, border-color 0.3s ease;
-            
             min-width: 240px; 
             justify-content: space-between;
             box-sizing: border-box;
@@ -339,7 +396,6 @@
             cursor: pointer;
             border: 1px solid #444;
             transition: width 0.3s ease;
-            
             flex-shrink: 0; 
         }
 
@@ -348,7 +404,6 @@
             position: absolute;
             top: 2px;
             left: 2px;
-            /* Увеличил кружок с 18px до 20px для красоты */
             width: 20px; 
             height: 20px;
             background-color: #ffffff;
@@ -380,8 +435,8 @@
         .triple-switch[data-active="light-theme"]::before     { background-color: #ff9800; box-shadow: 0 0 8px rgba(255, 152, 0, 0.6); }
         .triple-switch[data-active="vice-theme"]::before      { background: linear-gradient(135deg, #ff2ea6, #00e5ff); box-shadow: 0 0 8px rgba(255, 46, 166, 0.7); }
         .triple-switch[data-active="halloween-theme"]::before { background-color: #ff6a00; box-shadow: 0 0 12px rgba(255, 106, 0, 0.9); }
+        .triple-switch[data-active="ny-theme"]::before        { background-color: #ffd700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.9); }
 
-        /* Мобильная адаптация переключателя */
         @media (max-width: 768px) {
             .triple-toggle-container {
                 position: static;
@@ -403,16 +458,12 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
 
-	/* ==================================================================
-           ТИПОГРАФИКА ДЛЯ СТРАНИЦ ИГР (ТЕРМИНАЛЬНЫЙ СТИЛЬ)
-           ================================================================== */
         .game-content p {
             font-size: 1.05rem;
             line-height: 1.8;
             margin-bottom: 1.2rem;
             color: var(--color-text);
         }
-
         .game-content h3 {
             color: var(--color-logo);
             font-size: 1.4rem;
@@ -424,8 +475,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        /* Добавляем неоновый указатель перед заголовком */
         .game-content h3::before {
             content: ">";
             color: var(--border-hover);
@@ -434,13 +483,11 @@
             font-size: 1.5rem;
             text-shadow: 0 0 8px var(--shadow-hover);
         }
-
         .game-content ul {
             list-style: none;
             padding-left: 0;
             margin-bottom: 1.5rem;
         }
-
         .game-content li {
             position: relative;
             padding-left: 1.5rem;
@@ -448,8 +495,6 @@
             line-height: 1.6;
             font-size: 1.05rem;
         }
-
-        /* Свои маркеры для списков (неоновые треугольники) */
         .game-content li::before {
             content: "▹";
             position: absolute;
@@ -458,17 +503,12 @@
             font-weight: bold;
             font-size: 1.2rem;
         }
-
-        /* Выделение важного текста */
         .game-content strong {
             color: var(--color-heading);
             font-weight: 600;
             text-shadow: 0 0 5px var(--shadow-hover);
         }
 
-        /* ==================================================================
-           БЛОКИ ИНФОРМАЦИИ (ПАНЕЛЬ ТЕЛЕМЕТРИИ)
-           ================================================================== */
         .game-info-panel {
             background: rgba(0, 0, 0, 0.2);
             border: 1px solid var(--border-card);
@@ -480,33 +520,26 @@
             gap: 15px;
             transition: border-color 0.3s ease;
         }
-
         .game-info-panel:hover {
             border-color: var(--border-hover);
         }
-
         .info-row {
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
-
         .info-label {
             font-size: 0.8rem;
             text-transform: uppercase;
             color: var(--color-subtitle);
             letter-spacing: 1px;
         }
-
         .info-value {
             font-size: 1.05rem;
             color: var(--color-heading);
             font-weight: 600;
         }
 
-        /* ==================================================================
-           БЛОК FPS (СИСТЕМА МОНИТОРИНГА)
-           ================================================================== */
         .fps-telemetry {
             background: var(--bg-body);
             border-left: 3px solid var(--color-logo);
@@ -516,24 +549,20 @@
             box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
             transition: all 0.3s ease;
         }
-
         .fps-telemetry:hover {
             background: var(--bg-card);
             box-shadow: 0 0 15px var(--shadow-hover);
         }
-
         .fps-telemetry p {
             margin: 0 0 10px 0;
             font-size: 0.95rem;
-            font-family: 'Consolas', 'Courier New', monospace; /* Шрифт как в консоли */
+            font-family: 'Consolas', 'Courier New', monospace;
         }
-
         .fps-telemetry p:last-child {
             margin-bottom: 0;
         }
     </style>
 
-    <!-- Жуткий шрифт для хэллоуина -->
     <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
 
     {% block extra_head %}{% endblock %}
@@ -541,7 +570,6 @@
 <body>
 
     {% block theme_toggle %}
-    <!-- Переключатель тем -->
     <div class="triple-toggle-container">
         <span class="toggle-label" id="theme-status">DARK</span>
 
@@ -549,12 +577,14 @@
         <input type="radio" name="theme-pos" id="position-light">
         <input type="radio" name="theme-pos" id="position-vice">
         <input type="radio" name="theme-pos" id="position-halloween">
+        <input type="radio" name="theme-pos" id="position-ny">
 
         <div class="triple-switch">
             <label for="position-dark" class="switch-zone" onclick="setTheme('dark-theme')"></label>
             <label for="position-light" class="switch-zone" onclick="setTheme('light-theme')"></label>
             <label for="position-vice" class="switch-zone" onclick="setTheme('vice-theme')"></label>
             <label for="position-halloween" class="switch-zone" onclick="setTheme('halloween-theme')"></label>
+            <label for="position-ny" class="switch-zone" onclick="setTheme('ny-theme')"></label>
         </div>
     </div>
     {% endblock %}

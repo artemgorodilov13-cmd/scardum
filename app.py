@@ -13,14 +13,10 @@ app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{os.path.join(BASE_DIR, "sca
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# Нужен для сессий (админ-логин). На Render задай свою переменную окружения SECRET_KEY.
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'change-me-dev-only')
 
-# Пароль админки. Задай ADMIN_PASSWORD в переменных окружения на Render,
-# иначе локально по умолчанию будет "admin123" — смени перед деплоем.
 ADMIN_PASSWORD_HASH = generate_password_hash(os.environ.get('ADMIN_PASSWORD', 'admin123'))
 
-# Набор доступных реакций на карточках игр
 ALLOWED_EMOJIS = ['🔥', '❤️', '😂', '👍', '😱']
 
 db = SQLAlchemy(app)
@@ -33,12 +29,8 @@ class Game(db.Model):
     is_special = db.Column(db.Boolean, default=False)
     short_text = db.Column(db.String(255))
     publisher = db.Column(db.String(100), default='')
-    # Игра-запись есть в БД (реакции/комментарии работают, страница открывается по прямой ссылке),
-    # но на главную в виде карточки не попадает — используем для DLC вроде Shadow of the Erdtree.
     is_hidden = db.Column(db.Boolean, default=False, nullable=False)
     views = db.Column(db.Integer, default=0, nullable=False)
-    # Текст страницы-обзора, заполняемый из мобильного приложения (без доступа к файлам шаблонов).
-    # Если пусто — страница по-прежнему рендерится из templates/game/<slug>.html как раньше.
     review_html = db.Column(db.Text)
     reactions = db.relationship('Reaction', backref='game', lazy=True)
     comments = db.relationship('Comment', backref='game', lazy=True)
@@ -85,14 +77,9 @@ class Suggestion(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
 
-# Создаёт только те таблицы, которых ещё нет в базе (например, новую "reaction"),
-# существующие таблицы (game и её данные) не трогает.
 with app.app_context():
     db.create_all()
 
-    # db.create_all() не добавляет новые колонки к уже существующим таблицам,
-    # поэтому на старой базе (где уже есть просмотры/реакции) недостающие колонки
-    # нужно добавить вручную через ALTER TABLE — один раз, без потери данных.
     from sqlalchemy import inspect, text
     inspector = inspect(db.engine)
     existing_columns = [col['name'] for col in inspector.get_columns('game')]
@@ -120,8 +107,6 @@ def admin_required(f):
 
 
 def api_admin_required(f):
-    """Как admin_required, но для JSON-эндпоинтов приложения: вместо редиректа
-    на страницу логина отдаёт 401, чтобы фронт мог показать экран входа."""
     @wraps(f)
     def wrapper(*args, **kwargs):
         if not session.get('is_admin'):
@@ -142,21 +127,16 @@ def game_page(game_slug):
     if not game:
         abort(404)
     try:
-        # Считаем просмотр
         game.views = (game.views or 0) + 1
         db.session.commit()
 
-        # 1. Если текст обзора заполнен через приложение — рендерим общий шаблон
-        #    с этим текстом. Иначе, как раньше, берём готовый ручной файл игры.
         if game.review_html:
             html_content = render_template('game/_generated.html', game=game)
         else:
             html_content = render_template(f'game/{game_slug}.html', game=game)
 
-        # 1.5 Готовим блок комментариев (список одобренных + форма отправки)
         comments_html = render_template('comments_block.html', game=game, comments=game.approved_comments)
 
-        # 2. Стили светлой темы из game_review.html
         theme_styles = """
 	<link rel="stylesheet" href="/static/css/game.css">
         <style>
@@ -217,15 +197,38 @@ def game_page(game_slug):
             body.vice-theme .fps-box, body.vice-theme .fps-box p { background: #1a0b2e !important; border-left-color: #ff2ea6 !important; color: #e6d6ff !important; }
             body.vice-theme .fps-title { color: #00e5ff !important; }
 
+            /* === НОВОГОДНЯЯ ТЕМА === */
+            body.ny-theme { 
+                background: #0a1c12 !important; 
+                color: #e0e8e2 !important; 
+            }
+            body.ny-theme .container { 
+                background: #142b1e !important; 
+                border-color: #ffd700 !important; 
+                box-shadow: 0 0 25px rgba(255, 215, 0, 0.2) !important; 
+                color: #e0e8e2 !important; 
+            }
+            body.ny-theme h1 { 
+                color: #ffd700 !important; 
+                border-bottom-color: #2a4d36 !important; 
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.8) !important; 
+            }
+            body.ny-theme h3 { color: #ffd700 !important; }
+            body.ny-theme .info-grid { background: #0a1c12 !important; border: 1px solid #2a4d36 !important; }
+            body.ny-theme .info-item, body.ny-theme .info-item div { color: #e0e8e2 !important; }
+            body.ny-theme .info-item span { color: #ffd700 !important; }
+            body.ny-theme .game-screenshot-box { border-color: #ffd700 !important; }
+            body.ny-theme .back-btn { color: #ffd700 !important; border-color: #ffd700 !important; }
+            body.ny-theme .back-btn:hover { background: #ffd700 !important; color: #0a1c12 !important; }
+            body.ny-theme .rating-highlight { color: #ffd700 !important; text-shadow: 0 0 15px rgba(255, 215, 0, 0.8) !important; }
+            body.ny-theme .fps-box, body.ny-theme .fps-box p { background: #0a1c12 !important; border-left-color: #ffd700 !important; color: #e0e8e2 !important; }
+            body.ny-theme .fps-title { color: #ffd700 !important; }
+
             /* === ОСОБЫЙ ФОН ДЛЯ СТРАНИЦЫ ИГРЫ В ТЕМЕ VICE === */
-            
-            /* Прячем огромное солнце и старую сетку внутри карточки */
             body.vice-theme .vice-sun-container,
             body.vice-theme .vice-grid {
                 display: none !important;
             }
-
-            /* Неоновое свечение сверху (Top Glow) */
             body.vice-theme::before {
                 content: "";
                 position: fixed;
@@ -237,8 +240,6 @@ def game_page(game_slug):
                 z-index: -1;
                 pointer-events: none;
             }
-
-            /* Сетка по краям экрана (Vignette Grid) */
             body.vice-theme::after {
                 content: "";
                 position: fixed;
@@ -255,8 +256,6 @@ def game_page(game_slug):
                 mask-image: radial-gradient(circle at center, transparent 40%, black 80%);
                 -webkit-mask-image: radial-gradient(circle at center, transparent 40%, black 80%);
             }
-
-            /* Чтобы контент был поверх этих эффектов */
             body.vice-theme .container {
                 position: relative;
                 z-index: 1;
@@ -264,13 +263,12 @@ def game_page(game_slug):
         </style>
         """
 
-        # 3. Скрипт, который активирует выбранную тему
         theme_script = """
         <script>
             document.addEventListener("DOMContentLoaded", () => {
                 const savedTheme = localStorage.getItem('scardum-current-theme') || 'dark-theme';
                 
-                document.body.classList.remove('light-theme', 'dark-theme', 'vice-theme', 'halloween-theme');
+                document.body.classList.remove('light-theme', 'dark-theme', 'vice-theme', 'halloween-theme', 'ny-theme');
                 
                 if (savedTheme !== 'dark-theme') {
                     document.body.classList.add(savedTheme);
@@ -280,15 +278,18 @@ def game_page(game_slug):
                     document.getElementById('theme-status').innerText = savedTheme.replace('-theme', '').toUpperCase();
                 }
                 
-                // Включаем эффекты хэллоуина (мыши/паутина)
                 if (savedTheme === 'halloween-theme') {
-                    // Ждем полсекунды, чтобы theme.js успел загрузиться, если он подключен
                     setTimeout(() => {
                         if (typeof toggleHalloweenEffects === 'function') {
                             toggleHalloweenEffects(true);
-                        } else {
-                            // Если theme.js не загрузился (например, в админке), просто добавим класс
-                            console.log("theme.js не найден, но тема применена");
+                        }
+                    }, 100);
+                }
+                
+                if (savedTheme === 'ny-theme') {
+                    setTimeout(() => {
+                        if (typeof toggleNewYearEffects === 'function') {
+                            toggleNewYearEffects(true);
                         }
                     }, 100);
                 }
@@ -296,7 +297,6 @@ def game_page(game_slug):
         </script>
         """
 
-        # Вклеиваем стили в голову, а скрипт и блок комментариев — в самый конец страницы
         html_content = html_content.replace('</head>', f'{theme_styles}</head>')
         fixed_html = html_content.replace('</body>', f'{comments_html}{theme_script}</body>')
         return fixed_html
@@ -317,7 +317,6 @@ def react(game_slug):
     if emoji not in ALLOWED_EMOJIS:
         return jsonify({'error': 'invalid emoji'}), 400
 
-    # Не даём накручивать реакции: одна игра — одна реакция с одного браузера
     reacted_cookie = request.cookies.get('scardum_reacted', '')
     reacted_slugs = set(filter(None, reacted_cookie.split(',')))
 
@@ -348,8 +347,6 @@ def add_comment(game_slug):
     text = (data.get('text') or '').strip()
     honeypot = (data.get('website') or '').strip()
 
-    # Honeypot-поле: если заполнено (человек его не видит и не тронет) —
-    # тихо "принимаем" запрос, но ничего не сохраняем. Это бот.
     if honeypot:
         return jsonify({'status': 'queued'})
 
@@ -372,7 +369,6 @@ def suggest_game():
     note = (data.get('note') or '').strip()
     honeypot = (data.get('website') or '').strip()
 
-    # Honeypot: боты заполняют это поле, люди его не видят
     if honeypot:
         return jsonify({'status': 'queued'})
 
@@ -473,12 +469,6 @@ def delete_suggestion(suggestion_id):
     db.session.commit()
     return redirect(url_for('admin_suggestions'))
 
-
-# ==========================================================================
-#  МОБИЛЬНОЕ PWA-ПРИЛОЖЕНИЕ (/adminapp) И ЕГО JSON API (/admin/api/...)
-#  Отдельная страница-приложение для управления карточками с телефона,
-#  без доступа к файлам проекта. Использует ту же сессию/пароль, что и /admin.
-# ==========================================================================
 
 @app.route('/adminapp')
 def adminapp():

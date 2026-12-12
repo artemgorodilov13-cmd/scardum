@@ -22,7 +22,7 @@
     }
 
     /* =====================  ШОКОЛАДНАЯ ТЕМА (ТОЛЬКО ДЛЯ DARK)  ===================== */
-    body:not(.light-theme):not(.vice-theme):not(.halloween-theme) {
+    body:not(.light-theme):not(.vice-theme):not(.halloween-theme):not(.ny-theme) {
         --bg-body: #120e0d;
         --bg-card: #1e1816;
         --border-card: #332925;
@@ -60,7 +60,6 @@
         line-height: 1.6;
     }
     
-     /* Вкладки */
     .page-tabs { display: flex !important; justify-content: center !important; gap: 10px !important; margin: 24px 0 10px !important; flex-wrap: wrap !important; }
     .page-tab {
         background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
@@ -70,7 +69,10 @@
     .page-tab:hover { border-color: var(--border-hover) !important; }
     .page-tab.active { background: var(--color-logo) !important; border-color: var(--color-logo) !important; color: var(--bg-body) !important; }
 
-    /* Поиск и фильтр */
+    /* ===== НОВАЯ КНОПКА ИГРЫ ===== */
+    #ny-game-btn { display: none !important; } /* Скрыта по умолчанию */
+    body.ny-theme #ny-game-btn { display: inline-block !important; } /* Видна только в новогодней теме */
+
     .search-container { margin: 20px auto !important; width: 100% !important; max-width: 400px !important; position: relative !important; }
     .search-row { display: flex !important; align-items: center !important; gap: 10px !important; }
     .search-row #game-search { flex: 1 !important; border-radius: 25px !important; padding: 12px 20px !important; color: var(--input-text) !important; font-size: 1rem !important; outline: none !important; background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; }
@@ -88,15 +90,13 @@
     .filter-icon-wrap { width: 26px !important; height: 26px !important; border-radius: 7px !important; background: #ffffff !important; display: flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; overflow: hidden !important; }
     .filter-icon { width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 2px !important; }
 
-    /* =====================  СЕТКА КАРТОЧЕК (ГЛАВНЫЙ ФИКС) ===================== */
+    /* =====================  СЕТКА КАРТОЧЕК ===================== */
     .games-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 24px;
         margin-top: 40px;
         text-align: left;
-        
-        /* ВОТ ОНО! Карточки больше не будут растягиваться, оставляя пустоты */
         align-items: start; 
     }
 
@@ -130,10 +130,9 @@
         transition: color 0.3s ease;
     }
 
-    /* Ограничиваем текст, чтобы он не делал карточки слишком длинными */
     .game-card-text {
         display: -webkit-box;
-        -webkit-line-clamp: 6; /* Максимум 6 строк текста */
+        -webkit-line-clamp: 6; 
         -webkit-box-orient: vertical;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -201,6 +200,8 @@
     <div class="page-tabs">
         <button type="button" class="page-tab active" data-tab="games">Игры</button>
         <button type="button" class="page-tab" data-tab="suggest">Предложить игру</button>
+        <!-- Кнопка мини-игры (управляется через CSS) -->
+        <button type="button" class="page-tab" id="ny-game-btn">Мини-игра</button>
     </div>
 
     <div id="games-section">
@@ -260,11 +261,34 @@
         <a href="#" class="status">Статус сервера: Разработка на localhost</a>
     </div>
 </div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ МИНИ-ИГРЫ -->
+<div id="ny-game-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 28, 18, 0.9); z-index: 10000; backdrop-filter: blur(5px); align-items: center; justify-content: center;">
+    <div style="background: var(--bg-card); border: 2px solid var(--color-logo); border-radius: 16px; padding: 20px; width: 90%; max-width: 500px; text-align: center; position: relative; box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);">
+        
+        <button id="ny-game-close" style="position: absolute; top: 10px; right: 15px; background: none; border: none; color: var(--color-logo); font-size: 1.5rem; cursor: pointer; font-weight: bold;">✖</button>
+        
+        <h2 style="color: var(--color-logo); margin-top: 0; font-family: monospace;">Поймай снежинку!</h2>
+        <p style="color: var(--color-text); margin-bottom: 15px;">Кликай по падающим снежинкам. Если три снежинки будут непойманными, то игра окончена.</p>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: var(--color-text); margin-bottom: 10px; font-family: monospace;">
+            <span>Счёт: <span id="ny-game-score" style="color: #ffd700;">0</span></span>
+            <span>Промахи: <span id="ny-game-misses" style="color: #ff6b6b;">0 / 3</span></span>
+        </div>
+
+        <div id="ny-game-area" style="width: 100%; height: 300px; background: #0a1c12; border: 1px dashed #2a4d36; border-radius: 8px; position: relative; overflow: hidden; cursor: crosshair;">
+            <div id="ny-game-start-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                <button id="ny-game-start-btn" style="padding: 15px 30px; font-size: 1.2rem; background: var(--color-logo); color: var(--bg-body); border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Играть</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}
 <script>
-    // ============ Поиск и фильтр ============
     const searchInput = document.getElementById('game-search');
     const filterBtn = document.getElementById('filter-btn');
     const filterDropdown = document.getElementById('filter-dropdown');
@@ -316,7 +340,6 @@
         });
     }
 
-    // ============ DLC-дропдаун ============
     function toggleDlcDropdown(btn) {
         const dropdown = btn.nextElementSibling;
         const wasOpen = dropdown.classList.contains('open');
@@ -331,7 +354,6 @@
         }
     });
 
-    // ============ Реакции ============
     function getReactedSlugs() {
         const match = document.cookie.match(/(?:^|; )scardum_reacted=([^;]*)/);
         return match ? decodeURIComponent(match[1]).split(',').filter(Boolean) : [];
@@ -394,8 +416,11 @@
         });
     });
 
-    // ============ Вкладки ============
+    // ============ ЛОГИКА ВКЛАДОК ============
     document.querySelectorAll('.page-tab').forEach(tab => {
+        // Если это кнопка мини-игры, не обрабатываем её как вкладку
+        if (tab.id === 'ny-game-btn') return; 
+        
         tab.addEventListener('click', () => {
             document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
@@ -405,7 +430,6 @@
         });
     });
 
-    // ============ Предложка ============
     const suggestForm = document.getElementById('suggest-form');
     if (suggestForm) {
         suggestForm.addEventListener('submit', async e => {
@@ -440,5 +464,142 @@
             } finally { btn.disabled = false; }
         });
     }
+
+    // ============ МИНИ-ИГРА НОВЫЙ ГОД ============
+    document.addEventListener('DOMContentLoaded', () => {
+        const gameBtn = document.getElementById('ny-game-btn');
+        const modal = document.getElementById('ny-game-modal');
+        const closeBtn = document.getElementById('ny-game-close');
+        const overlay = document.getElementById('ny-game-start-overlay');
+        const area = document.getElementById('ny-game-area');
+        const scoreEl = document.getElementById('ny-game-score');
+        const missesEl = document.getElementById('ny-game-misses');
+
+        let score = 0;
+        let misses = 0;
+        let gameInterval;
+        let isPlaying = false;
+
+        // Открытие модалки
+        if (gameBtn) {
+            gameBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                modal.style.display = 'flex';
+                resetGame();
+            });
+        }
+
+        // Закрытие модалки
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                stopGame();
+            });
+        }
+
+        function resetGame() {
+            stopGame();
+            score = 0;
+            misses = 0;
+            scoreEl.innerText = score;
+            missesEl.innerText = '0 / 3';
+            
+            // Восстанавливаем кнопку "Играть"
+            overlay.innerHTML = '<button id="ny-game-start-btn" style="padding: 15px 30px; font-size: 1.2rem; background: var(--color-logo); color: var(--bg-body); border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Играть</button>';
+            overlay.style.display = 'flex';
+            area.querySelectorAll('.mini-snowflake').forEach(el => el.remove());
+            
+            document.getElementById('ny-game-start-btn').addEventListener('click', () => {
+                overlay.style.display = 'none';
+                startGame();
+            });
+        }
+
+        function startGame() {
+            isPlaying = true;
+            gameInterval = setInterval(spawnSnowflake, 400); 
+        }
+
+        function stopGame() {
+            isPlaying = false;
+            clearInterval(gameInterval);
+            area.querySelectorAll('.mini-snowflake').forEach(el => el.remove());
+        }
+
+        function spawnSnowflake() {
+            if (!isPlaying) return;
+            
+            const flake = document.createElement('div');
+            flake.className = 'mini-snowflake';
+            flake.innerHTML = '❄';
+            
+            const size = 30 + Math.random() * 20;
+            const left = Math.random() * (area.clientWidth - size);
+            const duration = 1.2 + Math.random() * 1.3;
+
+            flake.style.position = 'absolute';
+            flake.style.left = left + 'px';
+            flake.style.top = '-50px';
+            flake.style.fontSize = size + 'px';
+            flake.style.color = '#ffffff';
+            flake.style.cursor = 'pointer';
+            flake.style.userSelect = 'none';
+            flake.style.transition = `top ${duration}s linear`;
+            flake.style.textShadow = '0 0 10px rgba(255,255,255,0.8)';
+            flake.dataset.caught = 'false';
+
+            // Клик по снежинке (Поймал)
+            flake.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                if (!isPlaying || flake.dataset.caught === 'true') return;
+                
+                flake.dataset.caught = 'true';
+                score += 10;
+                scoreEl.innerText = score;
+                flake.style.transform = 'scale(2)';
+                flake.style.opacity = '0';
+                setTimeout(() => flake.remove(), 200);
+            });
+
+            area.appendChild(flake);
+
+            // Запуск анимации падения
+            requestAnimationFrame(() => {
+                flake.style.top = area.clientHeight + 'px';
+            });
+
+            // Если снежинка упала вниз (Промах)
+            setTimeout(() => {
+                if (flake.parentNode && flake.dataset.caught === 'false') {
+                    flake.remove();
+                    if (!isPlaying) return;
+                    
+                    misses++;
+                    missesEl.innerText = `${misses} / 3`;
+                    
+                    if (misses >= 3) {
+                        gameOver();
+                    }
+                }
+            }, duration * 1000);
+        }
+
+        function gameOver() {
+            stopGame();
+            overlay.innerHTML = `
+                <h3 style="color: #ff6b6b; margin-bottom: 15px;">Игра окончена!</h3>
+                <p style="color: white; font-size: 1.2rem; margin-bottom: 15px;">Твой счёт: <b>${score}</b></p>
+                <button id="ny-game-restart-btn" style="padding: 10px 20px; background: var(--color-logo); color: var(--bg-body); border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Ещё раз</button>
+            `;
+            overlay.style.display = 'flex';
+            
+            document.getElementById('ny-game-restart-btn').addEventListener('click', () => {
+                resetGame();
+                overlay.style.display = 'none';
+                startGame();
+            });
+        }
+    });
 </script>
 {% endblock %}

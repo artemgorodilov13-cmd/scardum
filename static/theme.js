@@ -3,11 +3,10 @@ const THEMES = {
     'light-theme':     { label: 'LIGHT',     position: 1 },
     'vice-theme':      { label: 'VICE',      position: 2 },
     'halloween-theme': { label: 'HALLOWEEN', position: 3 },
+    'ny-theme':        { label: 'NEW YEAR',  position: 4 },
 };
 
-// Окно доступности vice темы
 function isViceThemeAvailable() {
-    // ВРЕМЕННО РАСКОММЕНТИРУЙ СТРОКУ НИЖЕ ДЛЯ ТЕСТА ТЕМЫ VICE:
     // return true; 
     
     const now = new Date();
@@ -16,7 +15,6 @@ function isViceThemeAvailable() {
     return now >= start && now < end;
 }
 
-// Хэллоуин-тема доступна с 25 октября по 2 ноября
 function isHalloweenThemeAvailable() {
     const now = new Date();
     const month = now.getMonth();
@@ -26,10 +24,23 @@ function isHalloweenThemeAvailable() {
     return false;
 }
 
+function isNewYearThemeAvailable() {
+    const now = new Date();
+    const month = now.getMonth();
+    const day = now.getDate();
+    
+    if (month === 11 && day >= 25) return true;
+    
+    if (month === 0 && day <= 5) return true;
+    
+    return false;
+}
+
 function getAvailableThemes() {
     const available = ['dark-theme', 'light-theme'];
     if (isViceThemeAvailable()) available.push('vice-theme');
     if (isHalloweenThemeAvailable()) available.push('halloween-theme');
+    if (isNewYearThemeAvailable()) available.push('ny-theme');
     return available;
 }
 
@@ -77,7 +88,6 @@ function initBats() {
         innerSpan.textContent = '🦇';
         batEl.appendChild(innerSpan);
         
-        // Начальные позиции
         const x = Math.random() * window.innerWidth;
         const y = Math.random() * window.innerHeight;
         
@@ -89,10 +99,9 @@ function initBats() {
             y: y, 
             size: 1 + Math.random() * 1.5,
             flapDuration: 0.3 + Math.random() * 0.3,
-            // НОВОЕ: задаем угол полета и постоянную скорость
             angle: Math.random() * Math.PI * 2, 
             speed: 0.5 + Math.random() * 1.2, 
-            wobble: Math.random() * Math.PI * 2 // для покачивания
+            wobble: Math.random() * Math.PI * 2
         });
         
         innerSpan.style.animationDuration = `${bats[bats.length-1].flapDuration}s`;
@@ -109,24 +118,20 @@ function onMouseMove(e) {
 }
 
 function onMouseLeave() {
-    // Если мышь ушла за пределы окна, уводим её координаты далеко, чтобы мыши не прилипали
     mouse.x = -1000;
     mouse.y = -1000;
 }
 
 function animateBats() {
     const repelRadius = 150; 
-    const repelForce = 2.5; // Усилили силу разлета от курсора
+    const repelForce = 2.5;
     
     bats.forEach(bat => {
-        // 1. Плавно меняем направление (угол) со временем
         bat.angle += (Math.random() - 0.5) * 0.1;
         
-        // 2. Вычисляем скорость на основе угла
         let vx = Math.cos(bat.angle) * bat.speed;
         let vy = Math.sin(bat.angle) * bat.speed;
         
-        // 3. Отталкивание от курсора (если близко)
         const dx = bat.x - mouse.x;
         const dy = bat.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -134,30 +139,24 @@ function animateBats() {
             const force = (repelRadius - dist) / repelRadius;
             vx += (dx / dist) * force * repelForce;
             vy += (dy / dist) * force * repelForce;
-            // Мышь пугается и меняет угол
             bat.angle = Math.atan2(vy, vx); 
         }
         
-        // 4. Движение
         bat.x += vx;
         bat.y += vy;
         
-        // 5. Телепорт на другую сторону, если улетел за экран
         if (bat.x < -50) bat.x = window.innerWidth + 50;
         if (bat.x > window.innerWidth + 50) bat.x = -50;
         if (bat.y < -50) bat.y = window.innerHeight + 50;
         if (bat.y > window.innerHeight + 50) bat.y = -50;
         
-        // 6. Определяем, в какую сторону летит мышь
         if (Math.abs(vx) > 0.2) {
             bat.direction = vx > 0 ? -1 : 1; 
         }
         
-        // 7. Эффект парения (мышь плавно покачивается вверх-вниз)
         bat.wobble += 0.1;
         const tilt = Math.sin(bat.wobble) * 15; 
         
-        // 8. Применяем трансформации
         bat.el.style.transform = `translate3d(${bat.x}px, ${bat.y}px, 0) scale(${bat.size * bat.direction}, ${bat.size}) rotate(${tilt}deg)`;
     });
     
@@ -254,6 +253,104 @@ function stopViceParticles() {
 }
 
 // ==========================================
+// ЭФФЕКТЫ НОВОГО ГОДА (Снег и Ёлка)
+// ==========================================
+let snowflakes = [];
+
+function toggleNewYearEffects(isActive) {
+    let container = document.getElementById('ny-snow-container');
+    let tree = document.getElementById('ny-tree');
+
+    if (isActive) {
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'ny-snow-container';
+            document.body.appendChild(container);
+        }
+        if (!tree) {
+            tree = document.createElement('div');
+            tree.id = 'ny-tree';
+            tree.innerHTML = `
+                <div class="tree-star">⭐</div>
+                <svg viewBox="0 0 100 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="40" y="120" width="20" height="30" fill="#5a3a1a" rx="3"/>
+                    <polygon points="50,10 10,60 90,60" fill="#1e5631"/>
+                    <polygon points="50,40 5,95 95,95" fill="#1e6b3a"/>
+                    <polygon points="50,70 0,130 100,130" fill="#238c4b"/>
+                    <circle cx="35" cy="80" r="4" fill="#ffd700"/>
+                    <circle cx="65" cy="90" r="4" fill="#ff2ea6"/>
+                    <circle cx="50" cy="110" r="4" fill="#00e5ff"/>
+                    <circle cx="30" cy="115" r="4" fill="#ffd700"/>
+                    <circle cx="70" cy="120" r="4" fill="#ff2ea6"/>
+                </svg>
+            `;
+            document.body.appendChild(tree);
+        }
+        createSnow();
+    } else {
+        if (container) container.remove();
+        if (tree) tree.remove();
+        snowflakes = [];
+    }
+}
+
+function createSnow() {
+    const container = document.getElementById('ny-snow-container');
+    if (!container) return;
+    container.innerHTML = '';
+    snowflakes = [];
+    
+    const snowflakeCount = 50;
+    for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'ny-snowflake';
+        snowflake.innerHTML = '❄';
+        
+        const left = Math.random() * 100;
+        const duration = 5 + Math.random() * 10;
+        const delay = Math.random() * 5;
+        const size = 0.5 + Math.random() * 1.5;
+        const opacity = 0.3 + Math.random() * 0.7;
+        
+        snowflake.style.left = `${left}vw`;
+        snowflake.style.animationDuration = `${duration}s`;
+        snowflake.style.animationDelay = `${delay}s`;
+        snowflake.style.fontSize = `${size}rem`;
+        snowflake.style.opacity = opacity;
+        
+        container.appendChild(snowflake);
+        snowflakes.push({ el: snowflake, melted: false });
+    }
+
+    // Таяние от курсора
+    document.addEventListener('mousemove', (e) => {
+        snowflakes.forEach(item => {
+            if (item.melted) return;
+            const rect = item.el.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const dist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+            if (dist < 50) {
+                item.melted = true;
+                item.el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                item.el.style.opacity = '0';
+                item.el.style.transform = 'scale(0.1)';
+                setTimeout(() => {
+                    item.melted = false;
+                    item.el.style.transition = 'none';
+                    item.el.style.opacity = 0.3 + Math.random() * 0.7;
+                    item.el.style.transform = 'scale(1)';
+                    item.el.style.left = Math.random() * 100 + 'vw';
+                    item.el.style.animation = 'none';
+                    void item.el.offsetWidth;
+                    item.el.style.animation = `ny-fall ${5 + Math.random() * 10}s linear infinite`;
+                }, 500);
+            }
+        });
+    });
+}
+
+// ==========================================
 // ОСНОВНАЯ ЛОГИКА ТЕМ
 // ==========================================
 function applyTheme(themeName) {
@@ -292,6 +389,9 @@ function applyTheme(themeName) {
     if (typeof toggleViceEffects === 'function') {
         toggleViceEffects(themeName === 'vice-theme');
     }
+    if (typeof toggleNewYearEffects === 'function') {
+        toggleNewYearEffects(themeName === 'ny-theme');
+    }
 }
 
 function setTheme(themeName) {
@@ -328,6 +428,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (isHalloweenThemeAvailable() && !localStorage.getItem('scardum-current-theme')) {
         saved = 'halloween-theme';
+    }
+    
+    if (isNewYearThemeAvailable() && !localStorage.getItem('scardum-current-theme')) {
+        saved = 'ny-theme';
     }
 
     applyTheme(saved);
